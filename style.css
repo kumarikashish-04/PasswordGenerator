@@ -1,0 +1,195 @@
+/* ========= Base Reset ========= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ========= Body Background ========= */
+body {
+  background: linear-gradient(135deg, #2b0f4d, rgb(51, 3, 133));
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  transition: background 0.5s ease-in-out;
+}
+
+/* ========= Main Container ========= */
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 30px;
+  width: 340px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease;
+}
+
+/* Fade in effect */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* ========= Password Display ========= */
+.display-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #0f0f0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.display {
+  background: transparent;
+  border: none;
+  color: white;
+  width: 100%;
+  font-size: 16px;
+  outline: none;
+  transition: color 0.3s ease;
+}
+
+/* Copy button */
+.display-container button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #00ffc3;
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.display-container button:hover {
+  transform: scale(1.1);
+}
+
+/* Copy message animation */
+[data-copyMsg] {
+  position: absolute;
+  top: -20px;
+  right: 35px;
+  color: yellow;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+[data-copyMsg].active {
+  opacity: 1;
+}
+
+/* ========= Input Container ========= */
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.length {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+/* ========= Slider ========= */
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 5px;
+  background: #3a3a3a;
+  outline: none;
+  accent-color: yellow;
+  transition: background 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: yellow;
+  cursor: pointer;
+  box-shadow: 0 0 5px yellow;
+  transition: transform 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: yellow;
+  cursor: pointer;
+  box-shadow: 0 0 5px yellow;
+}
+
+/* ========= Checkboxes ========= */
+.input-container div input[type="checkbox"] {
+  accent-color: #00ffcc;
+  transform: scale(1.2);
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+label {
+  cursor: pointer;
+}
+
+/* ========= Strength Indicator ========= */
+.strength {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+[data-indicator] {
+  width: 20px;
+  height: 20px;
+  background-color: gray;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ========= Generate Button ========= */
+.generateBtn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, #ff00cc, #ffcc00);
+  color: black;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+}
+
+.generateBtn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 0 25px rgba(255, 204, 0, 0.7);
+}
